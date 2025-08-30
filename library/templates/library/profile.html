@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-xl mx-auto mt-12 bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-4 text-center text-blue-700">👤 Your Profile</h2>
+
+    <ul class="space-y-2 text-gray-800">
+        <li><strong>Full Name:</strong> {{ profile.full_name }}</li>
+        <li><strong>Bio:</strong> {{ profile.bio }}</li>
+        <li><strong>Favourite Author:</strong> {{ profile.favourite_author }}</li>
+        <li><strong>Favourite Category:</strong> {{ profile.favourite_category }}</li>
+    </ul>
+
+    <div class="mt-6 text-center">
+        <a href="{% url 'library:book_list' %}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded">
+            📚 View Books
+        </a>
+    </div>
+</div>
+{% endblock %}

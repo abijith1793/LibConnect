@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto p-6">
+    <h2 class="text-3xl font-bold text-indigo-700 mb-4">📚 All Books</h2>
+
+    <!-- 🔍 Search Form -->
+    <form method="GET" action="{% url 'library:book_list' %}" class="mb-6 flex gap-2">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search by title, author, or genre"
+            value="{{ query|default_if_none:'' }}"
+            class="flex-1 px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        >
+        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded">
+            Search
+        </button>
+    </form>
+
+    <hr class="my-4">
+
+    {% if books %}
+        <ul class="space-y-4">
+            {% for book in books %}
+                <li class="bg-white p-4 rounded-md shadow hover:shadow-md transition">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-xl font-semibold text-indigo-800">{{ book.title }}</p>
+                            <p class="text-gray-700">by {{ book.author }}</p>
+                            <p class="text-sm text-gray-500">Uploaded by {{ book.uploaded_by.username }} on {{ book.uploaded_at|date:"M d, Y H:i" }}</p>
+                        </div>
+
+                        {% if book.uploaded_by == user %}
+                        <div class="text-right space-x-2">
+                            <a href="{% url 'library:edit_book' book.pk %}" class="text-blue-600 hover:underline">✏️ Edit</a>
+                            <a href="{% url 'library:delete_book' book.pk %}" class="text-red-600 hover:underline">🗑️ Delete</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-gray-600">No books found.</p>
+    {% endif %}
+
+    <div class="mt-6">
+        <a href="{% url 'library:add_book' %}" class="inline-block bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded">
+            ➕ Add a new book
+        </a>
+    </div>
+</div>
+{% endblock %}
